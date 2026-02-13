@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* --- Colors --- */
+  --color-p1: #2ef2ff;
+  --color-p2: #3c52d9;
+  --color-p3: #c8ea80;
+  --color-p4: #eaedff;
+  --color-p5: #c4cbf5;
+  --color-s1: #080d27;
+  --color-s2: #0c1838;
+  --color-s3: #334679;
+  --color-s4: #1959ad;
+  --color-s5: #263466;
+  --color-black-100: #05091d;
+
+  /* --- Shadows --- */
+  --shadow-100: 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 16px 24px rgba(0, 0, 0, 0.25), inset 0px 3px 6px #1959ad;
+  --shadow-200: 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 16px 24px rgba(0, 0, 0, 0.25), inset 0px 4px 10px #3391ff;
+  --shadow-300: 0px 4px 4px rgba(0, 0, 0, 0.25), 0px 16px 24px rgba(0, 0, 0, 0.25), inset 0px 3px 6px #1959ad;
+  --shadow-400: inset 0px 2px 4px 0 rgba(255, 255, 255, 0.05);
+  --shadow-500: 0px 16px 24px rgba(0, 0, 0, 0.25), 0px -14px 48px rgba(40, 51, 111, 0.7);
+
+  /* --- Fonts --- */
+  --font-inter: "Inter", sans-serif;
+  --font-poppins: "Poppins", sans-serif;
+
+  /* --- Spacing & Z-index --- */
+  --spacing-640: 640px;
+  --z-1: 1;
+  --z-2: 2;
+}
+
+/* --- Base Styles --- */
+@layer base {
+  html { background-color: var(--color-s1); scroll-behavior: smooth; }
+  body { 
+    font-family: var(--font-poppins); 
+    color: var(--color-p5); 
+    @apply antialiased overflow-x-hidden; 
+  }
+}
+
+/* --- Tailwind v4 Utilities --- */
+
+/* Fixes the header width to fill the screen */
+@utility container {
+  width: 100%;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding-inline: 4rem;
+  @media (max-width: 1024px) { padding-inline: 1.5rem; }
+}
+
+/* Handles link alignment for desktop (row) and mobile (column) */
+@utility nav-li {
+  @apply flex items-center justify-center relative;
+  @media (max-width: 1024px) { @apply flex-col w-full text-center; }
+}
+
+/* Fixes the "Split Screen" issue: pseudo-element is now hidden on Desktop */
+@utility sidebar-before {
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 640px;
+    background-color: var(--color-s2);
+    z-index: -1;
+    @media (min-width: 1024px) { display: none; } /* Hides the vertical line on desktop */
+    @media (max-width: 1023px) { width: 100%; }
+  }
+}
+
+/* The blue dot between navigation links */
+@utility dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--color-p2);
+  display: block;
+}
+
+@utility base-bold {
+  font-family: var(--font-inter);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+@utility nav-active { color: var(--color-p1); }
